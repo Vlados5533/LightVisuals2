@@ -1,18 +1,19 @@
-# Light Visuals 1.1.0 — Winter Edition
+# Light Visuals 1.3.0
 
-Client-side Fabric project for Minecraft 1.21.11.
+Client-side Fabric mod for Minecraft 1.21.11 (Java 21).
 
-## Included in this first build
-- Right Shift keybind opens the client menu.
-- Winter dark-blue / cyan interface.
-- Main, PvP, Server, Survival and Settings tabs.
-- Clickable local UI toggles (currently visual/demo toggles; they do not yet change gameplay or render overlays).
+## Controls
+- Right Shift: open or close the in-game menu.
+- The menu does not pause single-player or multiplayer gameplay.
+
+## Working modules in this source
+- Visuals: cyan crosshair dot.
+- HUD: FPS, XYZ coordinates, local clock, compact layout.
+- Units: multiplayer ping display.
+- Markers: save your current XYZ position, show it in the HUD, or clear it.
+- Configs: save and reset settings in `config/lightvisuals.properties`.
+- Friends: interface placeholder; friend profiles are not implemented yet.
 
 ## Build
-1. Install Java 21 and IntelliJ IDEA.
-2. Open this folder as a Gradle project.
-3. Let Gradle download Fabric Loom, Minecraft and Fabric API dependencies.
-4. Run the Gradle task `build`.
-5. The remapped mod JAR will be in `build/libs/`.
-
-Dependencies are pinned in `gradle.properties`. This project targets Fabric Loader 0.18.1, Minecraft 1.21.11 and Fabric API 0.141.1+1.21.11.
+Requires Java 21 and Gradle 9.2.1 or newer compatible with Fabric Loom 1.14.
+Run `gradle build --no-daemon`. The remapped mod JAR is created in `build/libs/`.

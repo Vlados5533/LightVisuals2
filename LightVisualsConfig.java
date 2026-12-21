@@ -14,6 +14,12 @@ public final class LightVisualsConfig {
     public static boolean showClock = false;
     public static boolean crosshairDot = false;
     public static boolean compactHud = true;
+    public static boolean showPing = true;
+    public static boolean showWaypoint = true;
+    public static boolean waypointSet = false;
+    public static int waypointX;
+    public static int waypointY;
+    public static int waypointZ;
 
     private LightVisualsConfig() {}
 
@@ -33,6 +39,12 @@ public final class LightVisualsConfig {
         showClock = Boolean.parseBoolean(p.getProperty("hud.clock", "false"));
         crosshairDot = Boolean.parseBoolean(p.getProperty("visuals.crosshairDot", "false"));
         compactHud = Boolean.parseBoolean(p.getProperty("hud.compact", "true"));
+        showPing = Boolean.parseBoolean(p.getProperty("units.ping", "true"));
+        showWaypoint = Boolean.parseBoolean(p.getProperty("markers.showWaypoint", "true"));
+        waypointSet = Boolean.parseBoolean(p.getProperty("markers.waypointSet", "false"));
+        waypointX = Integer.parseInt(p.getProperty("markers.x", "0"));
+        waypointY = Integer.parseInt(p.getProperty("markers.y", "0"));
+        waypointZ = Integer.parseInt(p.getProperty("markers.z", "0"));
     }
 
     public static void save() {
@@ -42,6 +54,12 @@ public final class LightVisualsConfig {
         p.setProperty("hud.clock", Boolean.toString(showClock));
         p.setProperty("visuals.crosshairDot", Boolean.toString(crosshairDot));
         p.setProperty("hud.compact", Boolean.toString(compactHud));
+        p.setProperty("units.ping", Boolean.toString(showPing));
+        p.setProperty("markers.showWaypoint", Boolean.toString(showWaypoint));
+        p.setProperty("markers.waypointSet", Boolean.toString(waypointSet));
+        p.setProperty("markers.x", Integer.toString(waypointX));
+        p.setProperty("markers.y", Integer.toString(waypointY));
+        p.setProperty("markers.z", Integer.toString(waypointZ));
         try {
             Path file = file();
             Files.createDirectories(file.getParent());
@@ -55,6 +73,10 @@ public final class LightVisualsConfig {
         showClock = false;
         crosshairDot = false;
         compactHud = true;
+        showPing = true;
+        showWaypoint = true;
+        waypointSet = false;
+        waypointX = waypointY = waypointZ = 0;
         save();
     }
 }
