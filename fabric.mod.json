@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "lightvisuals",
+  "version": "${version}",
+  "name": "Light Visuals",
+  "description": "A clean client-side visual menu for Minecraft.",
+  "authors": ["Vlados"],
+  "environment": "client",
+  "entrypoints": { "client": ["lightvisuals.LightVisualsClient"] },
+  "depends": { "fabricloader": ">=0.18.1", "minecraft": "=1.21.11", "java": ">=21", "fabric-api": "*" }
+}
